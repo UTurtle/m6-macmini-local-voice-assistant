@@ -1,0 +1,155 @@
+{
+  "recorded_on": "2026-12-05",
+  "hardware": {
+    "model_name": "Mac mini",
+    "model_identifier": "Mac18,5",
+    "chip": "Apple M6",
+    "cpu_cores": "12 (2 Super, 4 Performance, 6 Efficiency)",
+    "gpu_cores": "12",
+    "metal_support": "Metal 4",
+    "unified_memory": "32 GB",
+    "macos_version": "27.2.1"
+  },
+  "software": {
+    "llm_engine": "Splash 1.7.6",
+    "llm_model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+    "draft_model": "RadixArk/Qwen4-35B-A3B-Dflash2",
+    "audio_server": "mlx-audio 0.6.9 (mlx-metal 0.32.5)",
+    "tts_model": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit (voice=Sohee, lang_code=Korean)",
+    "asr_model": "mlx-community/Qwen3-ASR-0.6B-8bit (language=ko)",
+    "agent": "NousResearch/hermes-agent v0.23.6 (Python 3.14.10)"
+  },
+  "run_1_splash_22g_context_scaling": {
+    "flags": "--max-memory 22G --max-context 64K --max-concurrent-requests 2",
+    "notes": "Measured with Splash :8000 resident and Hermes gateway running; swap stayed 0.00 MB before and after.",
+    "swap_before_mb": 0.0,
+    "swap_after_mb": 0.0,
+    "memory_free_pct_before": 16,
+    "memory_free_pct_after": 14,
+    "splash_memory_pressure": "normal",
+    "thermal_state": "nominal",
+    "short_ko": {
+      "prompt_tokens": 47,
+      "completion_tokens": 160,
+      "ttft_s": 0.756,
+      "total_s": 3.041,
+      "decode_tok_s": 70.0
+    },
+    "tool_call": {
+      "prompt_tokens": 241,
+      "completion_tokens": 83,
+      "ttft_s": 0.642,
+      "total_s": 2.084,
+      "decode_tok_s": 57.5,
+      "has_tool_call": true
+    },
+    "context_scaling": {
+      "5.6k_cold": {
+        "prompt_tokens": 5577,
+        "completion_tokens": 140,
+        "ttft_s": 3.423,
+        "prefill_tok_s": 1629.1,
+        "decode_tok_s": 66.7,
+        "needle_extracted": true
+      },
+      "5.6k_cached": {
+        "prompt_tokens": 5674,
+        "completion_tokens": 140,
+        "ttft_s": 0.191,
+        "decode_tok_s": 79.1,
+        "needle_extracted": true
+      },
+      "22k_cold": {
+        "prompt_tokens": 22137,
+        "completion_tokens": 140,
+        "ttft_s": 14.453,
+        "prefill_tok_s": 1531.7,
+        "decode_tok_s": 63.5,
+        "needle_extracted": true
+      },
+      "22k_cached": {
+        "prompt_tokens": 22234,
+        "completion_tokens": 140,
+        "ttft_s": 0.21,
+        "decode_tok_s": 69.3
+      },
+      "44k_cold": {
+        "prompt_tokens": 44217,
+        "completion_tokens": 123,
+        "ttft_s": 19.624,
+        "prefill_tok_s": 2253.2,
+        "decode_tok_s": 67.1,
+        "needle_extracted": true
+      },
+      "44k_cached": {
+        "prompt_tokens": 44315,
+        "completion_tokens": 140,
+        "ttft_s": 0.209,
+        "decode_tok_s": 71.6
+      }
+    }
+  },
+  "run_2_memory_tuning_22g_vs_18g_with_voice": {
+    "at_22g_concurrent_with_voice": {
+      "splash_memory_pressure": "warning",
+      "system_memory_free_pct": 15,
+      "swap_used_mb": 1477.38,
+      "thermal_state": "nominal",
+      "hermes_16_tools_cold_9.7k_tok_s": 66.2,
+      "hermes_16_tools_cached_10.2k_tok_s": 57.3,
+      "hermes_16_tools_cached_ttft_s": 0.6
+    },
+    "at_18g_concurrent_with_voice": {
+      "flags": "--max-memory 18G --max-context 64K --max-concurrent-requests 2",
+      "splash_memory_pressure": "normal",
+      "system_memory_free_pct": 34,
+      "additional_swap_mb": 0.0,
+      "thermal_state": "nominal",
+      "hermes_16_tools_turns_tok_s": [54.4, 50.2, 46.8],
+      "hermes_16_tools_cached_ttft_s": [1.2, 1.0]
+    }
+  },
+  "run_3_voice_roundtrip": {
+    "tts_warm": {
+      "audio_duration_s": 6.96,
+      "generation_time_s": 2.13,
+      "rtf": 0.306,
+      "x_realtime": 3.27,
+      "hermes_discord_transcode": "ogg/opus 48000Hz mono"
+    },
+    "asr_warm_concurrent_18g": {
+      "audio_duration_s": 4.4,
+      "transcription_time_s": 0.168,
+      "rtf": 0.038,
+      "x_realtime": 26.19,
+      "prompt_tps": 445.8,
+      "generation_tps": 95.1
+    }
+  },
+  "run_4_concurrent_sessions_18g_with_voice": {
+    "flags": "--max-memory 18G --max-context 64K --max-concurrent-requests 2",
+    "kv_capacity_tokens": 139264,
+    "queue_capacity": 32,
+    "concurrent_2x": {
+      "wall_s": 9.809,
+      "total_out_tokens": 400,
+      "aggregate_tok_s": 40.8,
+      "per_request_tok_s": [40.0, 34.5],
+      "ttft_s": [4.011, 4.011],
+      "splash_memory_pressure": "normal",
+      "system_memory_free_pct": 32,
+      "additional_swap_mb": 0.0
+    },
+    "concurrent_3x": {
+      "notes": "2 parallel + 1 queued automatically under --max-concurrent-requests 2",
+      "wall_s": 9.206,
+      "total_out_tokens": 600,
+      "aggregate_tok_s": 65.2,
+      "per_request_tok_s": [51.7, 59.4, 37.1],
+      "ttft_s": [1.374, 5.836, 0.601],
+      "splash_memory_pressure": "normal",
+      "system_memory_free_pct": 32,
+      "additional_swap_mb": 0.0
+    }
+  }
+}

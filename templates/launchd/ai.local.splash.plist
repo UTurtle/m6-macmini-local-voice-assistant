@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>ai.local.splash</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>__HOME__/.local/bin/splash</string>
+        <string>serve</string>
+        <string>--model</string>
+        <string>unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M</string>
+        <string>--host</string>
+        <string>127.0.0.1</string>
+        <string>--port</string>
+        <string>8000</string>
+        <string>--max-memory</string>
+        <string>18G</string>
+        <string>--max-context</string>
+        <string>64K</string>
+        <string>--max-concurrent-requests</string>
+        <string>2</string>
+    </array>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>__HOME__/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>HOME</key>
+        <string>__HOME__</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>__HOME__/Library/Logs/splash/launchd-stdout.log</string>
+    <key>StandardErrorPath</key>
+    <string>__HOME__/Library/Logs/splash/launchd-stderr.log</string>
+</dict>
+</plist>

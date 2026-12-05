@@ -1,0 +1,49 @@
+timezone: "Asia/Seoul"
+
+model:
+  default: "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M"
+  provider: "custom"
+  base_url: "http://127.0.0.1:8000/v1"
+  api_key: "local"
+  api_mode: "chat_completions"
+  supports_vision: true
+  context_length: 65536
+  max_tokens: 16384
+
+# Lightweight personal assistant toolset (no image_gen, no heavy browser)
+platform_toolsets:
+  cli: [web, terminal, file, vision, skills, todo, tts, cronjob, memory, delegation]
+  discord: [web, terminal, file, vision, skills, todo, tts, cronjob, memory, delegation, messaging]
+
+# Auto-reply with voice bubble only when user sends a voice message
+voice:
+  auto_tts: true
+  auto_tts_mode: "voice_only"
+
+stt:
+  enabled: true
+  provider: "openai"
+  language: "ko"
+  cloud_trim_silence: false
+  openai:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "local-mlx-audio"
+    model: "mlx-community/Qwen3-ASR-0.6B-8bit"
+    language: "ko"
+    timeout: 60
+    max_retries: 1
+
+tts:
+  provider: "openai"
+  speed: 1.0
+  openai:
+    base_url: "http://127.0.0.1:8001/v1"
+    api_key: "local-mlx-audio"
+    model: "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit"
+    voice: "Sohee"
+    language: "Korean"
+    speed: 1.0
+
+platforms:
+  discord:
+    reply_to_mode: "first"

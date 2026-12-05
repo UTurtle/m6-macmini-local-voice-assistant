@@ -21,10 +21,40 @@ Everything installs in user space (`~/.local` and `~/.hermes`) with no Homebrew 
 ## Measured Benchmark Numbers
 
 Raw JSON files are in [`benchmarks/results/`](benchmarks/results/):
-- [`m6-32gb-2026-12-06-repro-18g.json`](benchmarks/results/m6-32gb-2026-12-06-repro-18g.json): single-script clean reproduction run of [`benchmarks/run_benchmark.py`](benchmarks/run_benchmark.py) at `--max-memory 18G` with both voice models resident (`0.0 MB` swap at every stage).
-- [`m6-32gb-2026-12-05.json`](benchmarks/results/m6-32gb-2026-12-05.json): earlier `22G` vs `18G` tuning runs.
+- [`m6-32gb-2026-12-06-repro-18g.json`](benchmarks/results/m6-32gb-2026-12-06-repro-18g.json): single-script clean reproduction run of [`benchmarks/run_benchmark.py`](benchmarks/run_benchmark.py) for `UD-Q4_K_M` at `--max-memory 18G` with both voice models resident (`0.0 MB` swap at every stage).
+- [`m6-32gb-2026-12-06-q6kxl-22g.json`](benchmarks/results/m6-32gb-2026-12-06-q6kxl-22g.json): same script (`--skip-voice`) on `UD-Q6_K_XL` (52.21 GB) at `--max-memory 22G` (`0.0 MB` swap, 53% routed experts resident in RAM + 20.3 GiB PLE table streamed from SSD).
+- [`m6-32gb-2026-12-05.json`](benchmarks/results/m6-32gb-2026-12-05.json): earlier `UD-Q4_K_M` `22G` vs `18G` tuning runs.
 
-### 1. Clean Single-Script Reproduction at `--max-memory 18G` (With Both Voice Models Resident)
+### 1. Side-by-Side Comparison: `UD-Q4_K_M` vs `UD-Q6_K_XL` on 32 GB M6
+
+All runs used Splash `1.7.6`, `--max-context 64K --max-concurrent-requests 2`, DFlash2 draft enabled, and measured `0.0 MB` swap:
+
+| Test | Input tok | `UD-Q4_K_M` (`22G`, solo) | `UD-Q4_K_M` (`18G`, +voice) | `UD-Q6_K_XL` (`22G`, solo) |
+|---|---:|---|---|---|
+| Download size | - | 35.18 GB | 35.18 GB | 52.21 GB |
+| Routed experts in RAM | - | 72% (7,401 / 10,240) | streamed as needed | 53% (5,434 / 10,240) |
+| PLE table on SSD | - | 10.7 GiB | 10.7 GiB | 20.3 GiB |
+| Short Korean prompt | ~46 | 70.0 tok/s (0.76s TTFT) | 65.8 tok/s (0.74s TTFT) | 47.9 tok/s (0.93s TTFT) |
+| Tool call (JSON) | 241 | 57.5 tok/s (0.64s TTFT) | 41.5 tok/s (1.25s TTFT) | 38.0 tok/s (1.45s TTFT) |
+| ~5K cold | 5.1-5.6K | 66.7 tok/s (1,629 PP) | 46.7 tok/s (1,597 PP) | 40.9 tok/s (1,553 PP) |
+| ~5K KV-cached | 5.2-5.7K | 79.1 tok/s (0.19s TTFT) | 63.3 tok/s (0.35s TTFT) | 57.5 tok/s (0.38s TTFT)* |
+| ~20-22K cold | 20.2-22.1K | 63.5 tok/s (1,532 PP) | 47.3 tok/s (1,535 PP) | 50.0 tok/s (1,508 PP) |
+| ~20-22K KV-cached | 20.3-22.2K | 69.3 tok/s (0.21s TTFT) | 52.2 tok/s (0.44s TTFT) | 58.4 tok/s (0.45s TTFT) |
+| ~40-44K cold | 40.4-44.2K | 67.1 tok/s (2,253 PP) | 53.9 tok/s (2,401 PP) | 45.4 tok/s (2,354 PP) |
+| ~40-44K KV-cached | 40.5-44.3K | 71.6 tok/s (0.21s TTFT) | 61.2 tok/s (0.42s TTFT) | 55.9 tok/s (0.47s TTFT) |
+| 2x concurrent (200 tok ea) | - | - | **64.9 tok/s agg** (6.16s wall) | 41.4 tok/s agg (9.65s wall, serialized) |
+| 3x concurrent (200 tok ea) | - | - | **62.7 tok/s agg** (9.57s wall) | 47.6 tok/s agg (12.60s wall) |
+| Memory pressure / Free RAM | - | `normal` / 14-16% | `normal` / **31-41%** | `warning` / 15% |
+| Swap used | - | `0.0 MB` | `0.0 MB` | `0.0 MB` |
+
+*\*Note: On the `UD-Q6_K_XL` 5K cached turn, Qwen4 spent the full `max_tokens=140` budget inside reasoning tokens before emitting final text; all 5 other Q6 needle checks and all 6 Q4 18G needle checks extracted the exact code.*
+
+**Takeaway on 4-bit vs 6-bit on 32 GB**:
+- `UD-Q6_K_XL` (52.2 GB) does run on a 32 GB Mac mini with **0.0 MB swap** and still hits **45-58 tok/s** at 40K context thanks to Splash's SSD expert streaming (53% resident in RAM).
+- However, `UD-Q6_K_XL` runs right on the edge (`memory_pressure: warning`, 15% free RAM), so Splash serializes 2x concurrent bursts (41.4 vs 64.9 tok/s aggregate on `UD-Q4_K_M` 18G).
+- Interestingly, the occasional stray Chinese word in Korean output (`议程`) appeared in **both** `UD-Q4_K_M` and `UD-Q6_K_XL` when no Korean-only system prompt was set, pointing to base model behavior rather than a 4-bit quantization artifact.
+
+### 2. Clean Single-Script Details (`--max-memory 18G` + Voice Resident)
 
 Run command: `python3 benchmarks/run_benchmark.py --output benchmarks/results/m6-32gb-2026-12-06-repro-18g.json`
 

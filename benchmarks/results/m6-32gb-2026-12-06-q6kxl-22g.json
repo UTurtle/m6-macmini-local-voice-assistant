@@ -1,0 +1,221 @@
+{
+  "timestamp_utc": "2026-12-05T16:00:08.264659+00:00",
+  "hardware": {
+    "model_name": "Mac mini",
+    "model_identifier": "Mac18,5",
+    "chip": "Apple M6",
+    "cpu_cores": "12 (2 Super, 4 Performance, and 6 Efficiency)",
+    "gpu_cores": "12",
+    "metal_support": "Metal 4",
+    "unified_memory": "32 GB",
+    "macos_version": "27.2.1"
+  },
+  "model_id": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q6_K_XL",
+  "telemetry": {
+    "before": {
+      "swap": {
+        "raw": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "total_mb": 0.0,
+        "used_mb": 0.0,
+        "free_mb": 0.0
+      },
+      "system_memory_free_pct": 17,
+      "splash": {
+        "ready": true,
+        "maximum_context_tokens": 65536,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "configured_memory_limit_gb": 22.0,
+        "concurrent_requests_cap": 2,
+        "kv_capacity_tokens": 139264
+      }
+    },
+    "after_context_44k": {
+      "swap": {
+        "raw": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "total_mb": 0.0,
+        "used_mb": 0.0,
+        "free_mb": 0.0
+      },
+      "system_memory_free_pct": 15,
+      "splash": {
+        "ready": true,
+        "maximum_context_tokens": 65536,
+        "memory_pressure": "warning",
+        "thermal_state": "nominal",
+        "configured_memory_limit_gb": 22.0,
+        "concurrent_requests_cap": 2,
+        "kv_capacity_tokens": 139264
+      }
+    },
+    "after_concurrent_3x": {
+      "swap": {
+        "raw": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "total_mb": 0.0,
+        "used_mb": 0.0,
+        "free_mb": 0.0
+      },
+      "system_memory_free_pct": 15,
+      "splash": {
+        "ready": true,
+        "maximum_context_tokens": 65536,
+        "memory_pressure": "warning",
+        "thermal_state": "nominal",
+        "configured_memory_limit_gb": 22.0,
+        "concurrent_requests_cap": 2,
+        "kv_capacity_tokens": 139264
+      }
+    }
+  },
+  "short_ko": {
+    "prompt_tokens": 45,
+    "completion_tokens": 160,
+    "ttft_s": 0.929,
+    "total_s": 4.271,
+    "prefill_tok_s": 48.4,
+    "decode_tok_s": 47.9,
+    "has_tool_call": false,
+    "content_preview": ""
+  },
+  "tool_call": {
+    "prompt_tokens": 233,
+    "completion_tokens": 93,
+    "ttft_s": 1.453,
+    "total_s": 3.903,
+    "prefill_tok_s": 160.4,
+    "decode_tok_s": 38.0,
+    "has_tool_call": true,
+    "content_preview": ""
+  },
+  "context_scaling": {
+    "5k": {
+      "cold": {
+        "prompt_tokens": 5098,
+        "completion_tokens": 127,
+        "ttft_s": 3.282,
+        "total_s": 6.389,
+        "prefill_tok_s": 1553.1,
+        "decode_tok_s": 40.9,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n본 회의록은 일정 점검, 자료 조사 결과, 문서 초안 검수, 리스크 대응 항목을 순서대로 확인하는 주간 업무 회의 내용입니다. 핵심은 각 항목별 담당자 배정과 마감일 추적으로, 업무 진행 상황을 관리하는 "
+      },
+      "cold_needle_found": true,
+      "cached": {
+        "prompt_tokens": 5201,
+        "completion_tokens": 140,
+        "ttft_s": 0.381,
+        "total_s": 2.814,
+        "prefill_tok_s": 13647.2,
+        "decode_tok_s": 57.5,
+        "has_tool_call": false,
+        "content_preview": ""
+      },
+      "cached_needle_found": false
+    },
+    "22k": {
+      "cold": {
+        "prompt_tokens": 20218,
+        "completion_tokens": 132,
+        "ttft_s": 13.408,
+        "total_s": 16.05,
+        "prefill_tok_s": 1507.9,
+        "decode_tok_s": 50.0,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n주간 업무 회의록은 일정 점검, 자료 조사 결과, 문서 초안 검수, 리스크 대응 항목을 순서대로 확인하는 정례 점검 자리입니다. 핵심은 각 항목별 담당자 배정과 마감일 추적으로, 업무가 지연 없이 마무리되"
+      },
+      "cold_needle_found": true,
+      "cached": {
+        "prompt_tokens": 20323,
+        "completion_tokens": 140,
+        "ttft_s": 0.454,
+        "total_s": 2.852,
+        "prefill_tok_s": 44740.6,
+        "decode_tok_s": 58.4,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n**액션 아이템**\n1. 회의에서 확인된 항목별 담당자와 마감일을 표로 확정해 공유 (이번 주 내)\n2. 리스크 대응 항목에 대한"
+      },
+      "cached_needle_found": true
+    },
+    "44k": {
+      "cold": {
+        "prompt_tokens": 40378,
+        "completion_tokens": 140,
+        "ttft_s": 17.153,
+        "total_s": 20.236,
+        "prefill_tok_s": 2354.0,
+        "decode_tok_s": 45.4,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n주간 업무 회의록은 일정 점검, 자료 조사 결과 공유, 문서 초안 검수, 리스크 대응 순으로议程을 진행하며, 각 항목의 담당자 배정과 마감일 추적을 핵심 관리 포인트로 삼습니다. 즉 회의의 목적은 진행 상"
+      },
+      "cold_needle_found": true,
+      "cached": {
+        "prompt_tokens": 40483,
+        "completion_tokens": 140,
+        "ttft_s": 0.472,
+        "total_s": 2.979,
+        "prefill_tok_s": 85738.3,
+        "decode_tok_s": 55.9,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n**액션 아이템 2개**\n1. 문서 초안 검수 완료 — 검수 담당자 지정 및 피드백 회신 마감일 확정\n2. 리스크 대응 항목별 담당자·마감일 배정 후 다음 주간 회의까지 진행 상황 추적"
+      },
+      "cached_needle_found": true
+    }
+  },
+  "concurrent_2x": {
+    "concurrency": 2,
+    "wall_s": 9.652,
+    "total_out_tokens": 400,
+    "aggregate_tok_s": 41.4,
+    "requests": [
+      {
+        "index": 1,
+        "prompt_tokens": 46,
+        "completion_tokens": 200,
+        "ttft_s": 0.564,
+        "total_s": 4.648,
+        "decode_tok_s": 49.0
+      },
+      {
+        "index": 2,
+        "prompt_tokens": 53,
+        "completion_tokens": 200,
+        "ttft_s": 5.382,
+        "total_s": 9.648,
+        "decode_tok_s": 46.9
+      }
+    ]
+  },
+  "concurrent_3x": {
+    "concurrency": 3,
+    "wall_s": 12.598,
+    "total_out_tokens": 600,
+    "aggregate_tok_s": 47.6,
+    "requests": [
+      {
+        "index": 1,
+        "prompt_tokens": 42,
+        "completion_tokens": 200,
+        "ttft_s": 4.898,
+        "total_s": 8.332,
+        "decode_tok_s": 58.2
+      },
+      {
+        "index": 2,
+        "prompt_tokens": 43,
+        "completion_tokens": 200,
+        "ttft_s": 0.7,
+        "total_s": 4.21,
+        "decode_tok_s": 57.0
+      },
+      {
+        "index": 3,
+        "prompt_tokens": 45,
+        "completion_tokens": 200,
+        "ttft_s": 9.052,
+        "total_s": 12.597,
+        "decode_tok_s": 56.4
+      }
+    ]
+  },
+  "swap_delta_mb": 0.0
+}

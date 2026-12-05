@@ -1,0 +1,268 @@
+{
+  "timestamp_utc": "2026-12-05T15:42:10.378731+00:00",
+  "hardware": {
+    "model_name": "Mac mini",
+    "model_identifier": "Mac18,5",
+    "chip": "Apple M6",
+    "cpu_cores": "12 (2 Super, 4 Performance, and 6 Efficiency)",
+    "gpu_cores": "12",
+    "metal_support": "Metal 4",
+    "unified_memory": "32 GB",
+    "macos_version": "27.2.1"
+  },
+  "model_id": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+  "telemetry": {
+    "before": {
+      "swap": {
+        "raw": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "total_mb": 0.0,
+        "used_mb": 0.0,
+        "free_mb": 0.0
+      },
+      "system_memory_free_pct": 41,
+      "splash": {
+        "ready": true,
+        "maximum_context_tokens": 65536,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "configured_memory_limit_gb": 18.0,
+        "concurrent_requests_cap": 2,
+        "kv_capacity_tokens": 139264
+      }
+    },
+    "after_voice": {
+      "swap": {
+        "raw": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "total_mb": 0.0,
+        "used_mb": 0.0,
+        "free_mb": 0.0
+      },
+      "system_memory_free_pct": 31,
+      "splash": {
+        "ready": true,
+        "maximum_context_tokens": 65536,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "configured_memory_limit_gb": 18.0,
+        "concurrent_requests_cap": 2,
+        "kv_capacity_tokens": 139264
+      }
+    },
+    "after_context_44k": {
+      "swap": {
+        "raw": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "total_mb": 0.0,
+        "used_mb": 0.0,
+        "free_mb": 0.0
+      },
+      "system_memory_free_pct": 35,
+      "splash": {
+        "ready": true,
+        "maximum_context_tokens": 65536,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "configured_memory_limit_gb": 18.0,
+        "concurrent_requests_cap": 2,
+        "kv_capacity_tokens": 139264
+      }
+    },
+    "after_concurrent_3x": {
+      "swap": {
+        "raw": "total = 0.00M  used = 0.00M  free = 0.00M  (encrypted)",
+        "total_mb": 0.0,
+        "used_mb": 0.0,
+        "free_mb": 0.0
+      },
+      "system_memory_free_pct": 35,
+      "splash": {
+        "ready": true,
+        "maximum_context_tokens": 65536,
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "configured_memory_limit_gb": 18.0,
+        "concurrent_requests_cap": 2,
+        "kv_capacity_tokens": 139264
+      }
+    }
+  },
+  "voice": {
+    "tts_model": "mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit",
+    "asr_model": "mlx-community/Qwen3-ASR-0.6B-8bit",
+    "voice": "Sohee",
+    "lang_code": "Korean",
+    "input_text": "오늘 오전 아홉 시 회의와 오후 두 시 자료 정리 일정을 확인했습니다.",
+    "warmup": {
+      "audio_duration_s": 8.24,
+      "wav_bytes": 395564,
+      "tts_time_s": 5.335,
+      "tts_rtf": 0.647,
+      "tts_x_realtime": 1.54,
+      "stt_time_s": 0.987,
+      "stt_rtf": 0.12,
+      "stt_x_realtime": 8.35,
+      "transcript": "오늘 오전 아홉시 회의와 오후 두시 자료 정리 일정을 확인했습니다."
+    },
+    "measured": {
+      "audio_duration_s": 6.48,
+      "wav_bytes": 311084,
+      "tts_time_s": 1.905,
+      "tts_rtf": 0.294,
+      "tts_x_realtime": 3.4,
+      "stt_time_s": 0.201,
+      "stt_rtf": 0.031,
+      "stt_x_realtime": 32.26,
+      "transcript": "오늘 오전 구 시 회의와 오후 두 시 자료 정리 일정을 확인했습니다."
+    }
+  },
+  "short_ko": {
+    "prompt_tokens": 45,
+    "completion_tokens": 160,
+    "ttft_s": 0.737,
+    "total_s": 3.167,
+    "prefill_tok_s": 61.1,
+    "decode_tok_s": 65.8,
+    "has_tool_call": false,
+    "content_preview": ""
+  },
+  "tool_call": {
+    "prompt_tokens": 233,
+    "completion_tokens": 97,
+    "ttft_s": 1.254,
+    "total_s": 3.593,
+    "prefill_tok_s": 185.8,
+    "decode_tok_s": 41.5,
+    "has_tool_call": true,
+    "content_preview": ""
+  },
+  "context_scaling": {
+    "5k": {
+      "cold": {
+        "prompt_tokens": 5098,
+        "completion_tokens": 140,
+        "ttft_s": 3.192,
+        "total_s": 6.192,
+        "prefill_tok_s": 1597.3,
+        "decode_tok_s": 46.7,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n주간 업무 회의록은 일정 점검, 자료 조사 결과 공유, 문서 초안 검수, 리스크 대응 순으로议程을 진행하며, 각 항목의 실행 현황을 확인하는 자리입니다."
+      },
+      "cold_needle_found": true,
+      "cached": {
+        "prompt_tokens": 5191,
+        "completion_tokens": 140,
+        "ttft_s": 0.347,
+        "total_s": 2.558,
+        "prefill_tok_s": 14980.4,
+        "decode_tok_s": 63.3,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n**액션 아이템 2개**"
+      },
+      "cached_needle_found": true
+    },
+    "22k": {
+      "cold": {
+        "prompt_tokens": 20218,
+        "completion_tokens": 140,
+        "ttft_s": 13.172,
+        "total_s": 16.131,
+        "prefill_tok_s": 1534.9,
+        "decode_tok_s": 47.3,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n주간 업무 회의록은 일정 점검, 자료 조사 결과 공유, 문서 초안 검수, 리스크 대응 순으로议程을 진행하며, 각 항목의 실행 현황을 확인하는 회의입니다. 핵심은 담당자 배정과 마감일 추적으로, 모든 후속 "
+      },
+      "cold_needle_found": true,
+      "cached": {
+        "prompt_tokens": 20325,
+        "completion_tokens": 137,
+        "ttft_s": 0.439,
+        "total_s": 3.063,
+        "prefill_tok_s": 46267.9,
+        "decode_tok_s": 52.2,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n1. 문서 초안 검수 결과 반영 — 검수 지적사항을 담당자에게 배정하고 수정본 제출일 확정\n2. 리스크 대응 항목별 담당자·마감일 지정 — 후속 회의 전까지 진행 현황 표로 공유"
+      },
+      "cached_needle_found": true
+    },
+    "44k": {
+      "cold": {
+        "prompt_tokens": 40378,
+        "completion_tokens": 140,
+        "ttft_s": 16.816,
+        "total_s": 19.414,
+        "prefill_tok_s": 2401.2,
+        "decode_tok_s": 53.9,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n주간 업무 회의록은 일정 점검, 자료 조사 결과 공유, 문서 초안 검수, 리스크 대응 순으로议程(안건)을 진행합니다. 핵심은 각 항목별 담당자 배정과 마감일 추적으로"
+      },
+      "cold_needle_found": true,
+      "cached": {
+        "prompt_tokens": 40475,
+        "completion_tokens": 140,
+        "ttft_s": 0.422,
+        "total_s": 2.71,
+        "prefill_tok_s": 95983.4,
+        "decode_tok_s": 61.2,
+        "has_tool_call": false,
+        "content_preview": "[고유코드: BENCH-M6-2026-OK]\n\n액션 아이템\n1. 문서 초안 검수 및 리스크 대응 항목에 대한 담당자를 지정하고, 각 항목의 마감일을 확정해 공유합니다.\n2. 자료"
+      },
+      "cached_needle_found": true
+    }
+  },
+  "concurrent_2x": {
+    "concurrency": 2,
+    "wall_s": 6.16,
+    "total_out_tokens": 400,
+    "aggregate_tok_s": 64.9,
+    "requests": [
+      {
+        "index": 1,
+        "prompt_tokens": 46,
+        "completion_tokens": 200,
+        "ttft_s": 0.464,
+        "total_s": 5.683,
+        "decode_tok_s": 38.3
+      },
+      {
+        "index": 2,
+        "prompt_tokens": 53,
+        "completion_tokens": 200,
+        "ttft_s": 1.274,
+        "total_s": 6.156,
+        "decode_tok_s": 41.0
+      }
+    ]
+  },
+  "concurrent_3x": {
+    "concurrency": 3,
+    "wall_s": 9.573,
+    "total_out_tokens": 600,
+    "aggregate_tok_s": 62.7,
+    "requests": [
+      {
+        "index": 1,
+        "prompt_tokens": 42,
+        "completion_tokens": 200,
+        "ttft_s": 1.243,
+        "total_s": 5.226,
+        "decode_tok_s": 50.2
+      },
+      {
+        "index": 2,
+        "prompt_tokens": 43,
+        "completion_tokens": 200,
+        "ttft_s": 0.636,
+        "total_s": 6.665,
+        "decode_tok_s": 33.2
+      },
+      {
+        "index": 3,
+        "prompt_tokens": 45,
+        "completion_tokens": 200,
+        "ttft_s": 5.823,
+        "total_s": 9.572,
+        "decode_tok_s": 53.3
+      }
+    ]
+  },
+  "swap_delta_mb": 0.0
+}

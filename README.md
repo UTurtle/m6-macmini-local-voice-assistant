@@ -20,51 +20,53 @@ Everything installs in user space (`~/.local` and `~/.hermes`) with no Homebrew 
 
 ## Measured Benchmark Numbers
 
-Raw JSON is in [`benchmarks/results/m6-32gb-2026-12-05.json`](benchmarks/results/m6-32gb-2026-12-05.json). You can re-run the full suite on your own Mac with [`benchmarks/run_benchmark.py`](benchmarks/run_benchmark.py).
+Raw JSON files are in [`benchmarks/results/`](benchmarks/results/):
+- [`m6-32gb-2026-12-06-repro-18g.json`](benchmarks/results/m6-32gb-2026-12-06-repro-18g.json): single-script clean reproduction run of [`benchmarks/run_benchmark.py`](benchmarks/run_benchmark.py) at `--max-memory 18G` with both voice models resident (`0.0 MB` swap at every stage).
+- [`m6-32gb-2026-12-05.json`](benchmarks/results/m6-32gb-2026-12-05.json): earlier `22G` vs `18G` tuning runs.
 
-### 1. Context Scaling (Splash `1.7.6`, `Qwen4-35B-A3B UD-Q4_K_M`, `--max-memory 22G --max-context 64K`)
+### 1. Clean Single-Script Reproduction at `--max-memory 18G` (With Both Voice Models Resident)
 
-Measured with Splash resident and Hermes gateway idle (`swap_used = 0.00 MB`, `memory_pressure = normal`, `thermal_state = nominal`):
+Run command: `python3 benchmarks/run_benchmark.py --output benchmarks/results/m6-32gb-2026-12-06-repro-18g.json`
+
+Across the entire run (before, after voice load, after 40K context, after 3x concurrent burst):
+- **Swap used**: **`0.0 MB`** (`swap_delta_mb = 0.0`)
+- **Splash memory pressure**: **`normal`** (system memory free: **`31% - 41%`**)
+- **Thermal state**: **`nominal`**
 
 | Test | Input Tokens | TTFT | Prefill | Decode | Notes |
 |---|---:|---:|---:|---:|---|
-| Short Korean prompt | 47 | 0.76s | - | 70.0 tok/s | DFlash2 active |
-| Tool call (JSON function) | 241 | 0.64s | - | 57.5 tok/s | Valid tool call |
-| ~5.6K context (cold) | 5,577 | 3.42s | 1,629 tok/s | 66.7 tok/s | Needle extracted |
-| ~5.6K context (KV cached) | 5,674 | 0.19s | - | 79.1 tok/s | Prefix cache hit |
-| ~22K context (cold) | 22,137 | 14.45s | 1,532 tok/s | 63.5 tok/s | Needle extracted |
-| ~22K context (KV cached) | 22,234 | 0.21s | - | 69.3 tok/s | Prefix cache hit |
-| ~44K context (cold) | 44,217 | 19.62s | 2,253 tok/s | 67.1 tok/s | Needle extracted |
-| ~44K context (KV cached) | 44,315 | 0.21s | - | 71.6 tok/s | Prefix cache hit |
+| Short Korean prompt | 45 | 0.74s | - | 65.8 tok/s | DFlash2 active |
+| Tool call (JSON function) | 241 | 1.25s | - | 41.5 tok/s | Valid tool call |
+| ~5K context (cold) | 5,098 | 3.19s | 1,597 tok/s | 46.7 tok/s | Needle extracted |
+| ~5K context (KV cached) | 5,191 | 0.35s | - | 63.3 tok/s | Needle extracted |
+| ~20K context (cold) | 20,218 | 13.17s | 1,535 tok/s | 47.3 tok/s | Needle extracted |
+| ~20K context (KV cached) | 20,325 | 0.44s | - | 52.2 tok/s | Needle extracted |
+| ~40K context (cold) | 40,378 | 16.82s | 2,401 tok/s | 53.9 tok/s | Needle extracted |
+| ~40K context (KV cached) | 40,475 | 0.42s | - | 61.2 tok/s | Needle extracted |
 
-### 2. The 32 GB Concurrent Memory Lesson (`--max-memory 22G` vs `18G`)
+### 2. Concurrent Sessions (`--max-memory 18G --max-context 64K --max-concurrent-requests 2`)
 
-When `mlx_audio.server` also loaded both `Qwen3-TTS-0.6B-8bit` and `Qwen3-ASR-0.6B-8bit` (~3.5 GB combined) alongside desktop apps and Hermes:
+Splash reports `139,264` resident KV tokens and a `32`-request HTTP queue capacity:
 
-- At **`--max-memory 22G`**: Splash `/status` flipped to `memory_pressure: warning` (system memory free dropped to `15%`, swap jumped to `1.48 GB`).
-- Lowering Splash to **`--max-memory 18G`** (`--max-context 64K --max-concurrent-requests 2`):
-  - `memory_pressure` returned to **`normal`**
-  - System memory free rose to **`32-34%`**
-  - Additional swap during 16-tool Hermes turns and 2x/3x concurrent bursts: **`0.00 MB`**
-  - Real Hermes 16-tool multi-turn speed (9.7K-10.3K input): **`46.8 - 54.4 tok/s`** (`1.0-1.2s` cached TTFT)
-
-### 3. Concurrent Sessions at `--max-memory 18G` (With Both Voice Models Resident)
-
-Splash reports `139,264` resident KV tokens and a `32`-request HTTP queue capacity under `--max-memory 18G --max-context 64K --max-concurrent-requests 2`:
-
-| Burst | Scheduling | Per-Request Decode | Aggregate Output | Wall Time | Pressure / Free RAM |
+| Burst | Scheduling | Per-Request Decode | Aggregate Output | Wall Time | Swap / Pressure / Free RAM |
 |---|---|---|---:|---:|---|
-| **2x simultaneous** (200 tok each) | 2 parallel on GPU | 40.0 / 34.5 tok/s | 40.8 tok/s (400 tok) | 9.81s | `normal` / 32% |
-| **3x simultaneous** (200 tok each) | 2 parallel + 1 queued | 51.7 / 37.1 / 59.4 tok/s | 65.2 tok/s (600 tok) | 9.21s | `normal` / 32% |
+| **2x simultaneous** (200 tok each) | 2 parallel on GPU | 38.3 / 41.0 tok/s (TTFT 0.46s / 1.27s) | **64.9 tok/s** (400 tok) | 6.16s | `0.0 MB` / `normal` / 35% |
+| **3x simultaneous** (200 tok each) | 2 parallel + 1 queued | 50.2 / 33.2 / 53.3 tok/s (TTFT 1.24s / 0.64s / 5.82s) | **62.7 tok/s** (600 tok) | 9.57s | `0.0 MB` / `normal` / 35% |
 
-### 4. Local Korean Voice (`mlx_audio.server` on `:8001`)
+### 3. Local Korean Voice (`mlx_audio.server` on `:8001`, Co-Resident with 18G LLM)
 
 | Task | Model | Audio Length | Latency | Speed |
 |---|---|---:|---:|---:|
-| TTS (warm) | `mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit` (`Sohee`, `Korean`) | 6.96s | 2.13s | 3.27x realtime |
-| STT (warm, under 18G LLM) | `mlx-community/Qwen3-ASR-0.6B-8bit` (`ko`) | 4.40s | 0.168s | 26.2x realtime |
+| TTS (warm) | `mlx-community/Qwen3-TTS-12Hz-0.6B-CustomVoice-8bit` (`Sohee`, `Korean`) | 6.48s | 1.91s | **3.40x realtime** |
+| STT (warm) | `mlx-community/Qwen3-ASR-0.6B-8bit` (`ko`) | 6.48s | 0.20s | **32.26x realtime** |
 
-Hermes automatically transcodes TTS output to 48 kHz mono OGG/Opus for Discord voice bubbles using `ffmpeg`, and verified `mlx_audio.server` logs showed all STT/TTS POSTs hitting `127.0.0.1:8001` with zero cloud OpenAI calls.
+Hermes automatically transcodes TTS output to 48 kHz mono OGG/Opus for Discord voice bubbles using `ffmpeg`, and `mlx_audio.server` logs confirmed all STT/TTS POSTs hit `127.0.0.1:8001` with zero cloud OpenAI calls.
+
+### 4. Why `--max-memory 18G` Instead of `22G` on 32 GB Unified Memory
+
+- At **`--max-memory 22G`** without voice loaded, decode was higher (`63.5 - 79.1 tok/s`, cached TTFT `0.19 - 0.21s` up to 44K tokens, `0.0 MB` swap).
+- Once `mlx_audio.server` also loaded both 0.6B voice models (~3.5 GB) alongside desktop apps and Hermes, `22G` pushed Splash `/status` into `memory_pressure: warning` (`15%` free RAM, `1.48 GB` swap).
+- Dropping Splash to **`--max-memory 18G`** kept `memory_pressure: normal`, `31% - 41%` free RAM, and `0.0 MB` swap across 40K context + 3x concurrent bursts + live Hermes 16-tool turns (`46.8 - 54.4 tok/s`).
 
 ---
 
@@ -156,7 +158,7 @@ python3 benchmarks/run_benchmark.py --output benchmarks/results/my-mac.json
 - Still rough around the edges on cold boot if your Discord bot starts before Splash finishes loading the 36 GB GGUF from SSD (~15s).
 - `Qwen3-ASR-0.6B-8bit` is very fast (26x realtime) and accurate on normal Korean sentences, though niche foreign proper nouns can occasionally transcribe phonetically.
 - Real-time full-duplex Discord voice channel calls (live VAD/barge-in) were intentionally left out here; this setup uses Discord voice messages (push-to-talk) + Opus voice bubble replies for stability.
-- The single-script unified `18G` rerun was interrupted when the Mac mini hit macOS default idle sleep (`pmset sleep 1`) before `pmset` was changed; the JSON in `benchmarks/results/m6-32gb-2026-12-05.json` records the four verified runs captured right before sleep.
+- Without `sudo pmset -a sleep 0 disksleep 0 autorestart 1`, the Mac mini sleeps after ~10 minutes idle and drops remote/background connections until woken.
 
 ---
 

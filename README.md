@@ -74,7 +74,7 @@ Across the entire run (before, after voice load, after 40K context, after 3x con
 | ~40K context (cold) | 40,378 | 16.82s | 2,401 tok/s | 53.9 tok/s | Needle extracted |
 | ~40K context (KV cached) | 40,475 | 0.42s | - | 61.2 tok/s | Needle extracted |
 
-### 2. Concurrent Sessions (`--max-memory 18G --max-context 64K --max-concurrent-requests 2`)
+### 3. Concurrent Sessions (`--max-memory 18G --max-context 64K --max-concurrent-requests 2`)
 
 Splash reports `139,264` resident KV tokens and a `32`-request HTTP queue capacity:
 
@@ -83,7 +83,7 @@ Splash reports `139,264` resident KV tokens and a `32`-request HTTP queue capaci
 | **2x simultaneous** (200 tok each) | 2 parallel on GPU | 38.3 / 41.0 tok/s (TTFT 0.46s / 1.27s) | **64.9 tok/s** (400 tok) | 6.16s | `0.0 MB` / `normal` / 35% |
 | **3x simultaneous** (200 tok each) | 2 parallel + 1 queued | 50.2 / 33.2 / 53.3 tok/s (TTFT 1.24s / 0.64s / 5.82s) | **62.7 tok/s** (600 tok) | 9.57s | `0.0 MB` / `normal` / 35% |
 
-### 3. Local Korean Voice (`mlx_audio.server` on `:8001`, Co-Resident with 18G LLM)
+### 4. Local Korean Voice (`mlx_audio.server` on `:8001`, Co-Resident with 18G LLM)
 
 | Task | Model | Audio Length | Latency | Speed |
 |---|---|---:|---:|---:|
@@ -92,7 +92,7 @@ Splash reports `139,264` resident KV tokens and a `32`-request HTTP queue capaci
 
 Hermes automatically transcodes TTS output to 48 kHz mono OGG/Opus for Discord voice bubbles using `ffmpeg`, and `mlx_audio.server` logs confirmed all STT/TTS POSTs hit `127.0.0.1:8001` with zero cloud OpenAI calls.
 
-### 4. Why `--max-memory 18G` Instead of `22G` on 32 GB Unified Memory
+### 5. Why `--max-memory 18G` Instead of `22G` on 32 GB Unified Memory
 
 - At **`--max-memory 22G`** without voice loaded, decode was higher (`63.5 - 79.1 tok/s`, cached TTFT `0.19 - 0.21s` up to 44K tokens, `0.0 MB` swap).
 - Once `mlx_audio.server` also loaded both 0.6B voice models (~3.5 GB) alongside desktop apps and Hermes, `22G` pushed Splash `/status` into `memory_pressure: warning` (`15%` free RAM, `1.48 GB` swap).
